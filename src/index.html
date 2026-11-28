@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' data:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';"
+    />
+    <meta name="color-scheme" content="dark" />
+    <title>PixelTrim</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </symbol>
+        <symbol id="i-image" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <circle cx="9" cy="9" r="2" />
+          <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+        </symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24">
+          <path
+            d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+          />
+        </symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24">
+          <line x1="21" y1="4" x2="14" y2="4" />
+          <line x1="10" y1="4" x2="3" y2="4" />
+          <line x1="21" y1="12" x2="12" y2="12" />
+          <line x1="8" y1="12" x2="3" y2="12" />
+          <line x1="21" y1="20" x2="16" y2="20" />
+          <line x1="12" y1="20" x2="3" y2="20" />
+          <line x1="14" y1="2" x2="14" y2="6" />
+          <line x1="8" y1="10" x2="8" y2="14" />
+          <line x1="16" y1="18" x2="16" y2="22" />
+        </symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24">
+          <path
+            d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"
+          />
+          <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+          <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+        </symbol>
+        <symbol id="i-frame" viewBox="0 0 24 24">
+          <rect
+            x="3"
+            y="3"
+            width="18"
+            height="18"
+            rx="2"
+            stroke-dasharray="3 3"
+          />
+          <path d="M8 8h3M8 8v3M16 16h-3M16 16v-3" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+          <path d="M3 6h18" />
+          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+          <line x1="10" y1="11" x2="10" y2="17" />
+          <line x1="14" y1="11" x2="14" y2="17" />
+        </symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+          <path d="M21 3v5h-5" />
+          <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+          <path d="M8 16H3v5" />
+        </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24">
+          <polyline points="6 9 12 15 18 9" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24">
+          <path
+            d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+          />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="i-more" viewBox="0 0 24 24">
+          <circle cx="12" cy="5" r="1" />
+          <circle cx="12" cy="12" r="1" />
+          <circle cx="12" cy="19" r="1" />
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12" />
+        </symbol>
+        <symbol id="i-code" viewBox="0 0 24 24">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="13" height="13" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <main class="app">
+      <header class="titlebar">
+        <div class="tb-brand">
+          <img src="assets/icon.png" alt="" />
+          <h1>PixelTrim</h1>
+          <span class="tb-tag">Image optimizer</span>
+        </div>
+        <div class="tb-actions">
+          <span class="chip chip-saved hidden" id="space-card"
+            ><b id="saved-total">0 B</b> saved this session</span
+          >
+          <span class="chip"><i class="dot"></i>Local processing</span>
+          <span class="tb-sep"></span>
+          <button
+            class="icon-btn"
+            id="history-nav"
+            title="Run history (Ctrl+H)"
+            aria-label="Run history"
+          >
+            <svg class="ic"><use href="#i-clock" /></svg>
+          </button>
+          <button
+            class="icon-btn"
+            id="options-btn"
+            title="Tools and options (Ctrl+,)"
+            aria-label="Tools and options"
+          >
+            <svg class="ic"><use href="#i-settings" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="scroll">
+        <div class="grid-top">
+          <section class="card drop" id="drop-zone">
+            <div class="drop-inner">
+              <svg class="ic drop-ic"><use href="#i-image" /></svg>
+              <h2>Drop images or a folder</h2>
+              <p>
+                Subfolders are scanned too. JPG, PNG, WebP, AVIF, GIF, TIFF and
+                BMP.
+              </p>
+              <div class="drop-actions">
+                <button class="btn primary" id="add-files">
+                  <svg class="ic"><use href="#i-upload" /></svg>Choose Files
+                </button>
+                <button class="btn secondary" id="add-folder">
+                  <svg class="ic"><use href="#i-folder" /></svg>Choose Folder
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card settings">
+            <div class="card-head">
+              <div class="card-title">
+                <svg class="ic"><use href="#i-sliders" /></svg>
+                <h2>Optimization Settings</h2>
+              </div>
+              <div class="menu-host">
+                <button
+                  class="btn ghost small"
+                  id="preset-btn"
+                  aria-haspopup="true"
+                >
+                  Save as preset
+                  <svg class="ic sm"><use href="#i-chevron" /></svg>
+                </button>
+                <div class="menu hidden" id="preset-menu" role="menu">
+                  <button role="menuitem" data-preset="save">
+                    Save current settings
+                  </button>
+                  <button role="menuitem" data-preset="load">
+                    Apply saved preset
+                  </button>
+                  <button role="menuitem" data-preset="reset">
+                    Reset to defaults
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="fields">
+              <label class="field"
+                ><span>Quality</span>
+                <span class="select"
+                  ><svg class="ic lead"><use href="#i-layers" /></svg>
+                  <select id="set-quality">
+                    <option>Auto</option>
+                    <option>Lossless</option>
+                    <option selected>Balanced</option>
+                    <option>Aggressive</option>
+                  </select>
+                  <svg class="ic chev"><use href="#i-chevron" /></svg></span
+              ></label>
+              <label class="field"
+                ><span>Format</span>
+                <span class="select"
+                  ><svg class="ic lead"><use href="#i-image" /></svg>
+                  <select id="set-format">
+                    <option value="Keep">Keep original</option>
+                    <option selected>WebP</option>
+                    <option>AVIF</option>
+                    <option>JPEG</option>
+                    <option>PNG</option>
+                  </select>
+                  <svg class="ic chev"><use href="#i-chevron" /></svg></span
+              ></label>
+              <label class="field"
+                ><span>Max Width</span>
+                <span class="select"
+                  ><svg class="ic lead"><use href="#i-frame" /></svg>
+                  <select id="set-width">
+                    <option value="0">Original</option>
+                    <option value="1920">1920 px</option>
+                    <option value="2560">2560 px</option>
+                    <option value="3840">3840 px</option>
+                  </select>
+                  <svg class="ic chev"><use href="#i-chevron" /></svg></span
+              ></label>
+            </div>
+            <div class="settings-foot">
+              <label class="field inline"
+                ><span class="inline-label"
+                  ><svg class="ic"><use href="#i-trash" /></svg>After
+                  verify</span
+                >
+                <span class="select wide"
+                  ><select id="set-original">
+                    <option value="Keep" selected>Keep originals</option>
+                    <option value="Trash">Move to Trash</option>
+                  </select>
+                  <svg class="ic chev"><use href="#i-chevron" /></svg></span
+              ></label>
+              <button class="btn primary big" id="run-top" disabled>
+                Optimize Images
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <section class="card images">
+          <div class="card-head">
+            <div class="card-title">
+              <svg class="ic"><use href="#i-image" /></svg>
+              <h2>Images</h2>
+              <span class="count" id="image-count">0</span>
+            </div>
+            <div class="toolbar">
+              <button class="tool hidden" id="copy-srcset">
+                <svg class="ic"><use href="#i-code" /></svg>Copy srcset
+              </button>
+              <button class="tool hidden" id="refs-btn">
+                <svg class="ic"><use href="#i-refresh" /></svg>Update References
+              </button>
+              <button class="tool" id="clear-btn" disabled>
+                <svg class="ic"><use href="#i-trash" /></svg>Clear List
+              </button>
+              <button class="tool" id="select-btn" disabled>
+                <span class="box" id="select-box"></span
+                ><span id="select-label">Select All</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="c-check">
+                    <input
+                      type="checkbox"
+                      id="select-visible"
+                      aria-label="Select all images"
+                    />
+                  </th>
+                  <th>Name</th>
+                  <th>Dimensions</th>
+                  <th>Size</th>
+                  <th>Estimated Saving</th>
+                  <th>Status</th>
+                  <th class="c-menu"></th>
+                </tr>
+              </thead>
+              <tbody id="image-rows"></tbody>
+            </table>
+          </div>
+
+          <div class="images-foot">
+            <div class="foot-info">
+              <svg class="ic"><use href="#i-layers" /></svg
+              ><span id="selection-summary">No images loaded</span>
+            </div>
+            <button class="btn primary big" id="run-btn" disabled>
+              <span id="run-label">Optimize Images</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div
+      class="menu row-menu hidden"
+      id="row-menu"
+      role="dialog"
+      aria-label="Image settings"
+    >
+      <div class="rm-title" id="rm-title">Image</div>
+      <label
+        >Quality<select id="rm-quality">
+          <option>Auto</option>
+          <option>Lossless</option>
+          <option>Balanced</option>
+          <option>Aggressive</option>
+        </select></label
+      >
+      <label
+        >Format<select id="rm-format">
+          <option value="Keep">Keep original</option>
+          <option>WebP</option>
+          <option>AVIF</option>
+          <option>JPEG</option>
+          <option>PNG</option>
+        </select></label
+      >
+      <label
+        >Max width<select id="rm-width">
+          <option value="0">Original</option>
+          <option value="1920">1920 px</option>
+          <option value="2560">2560 px</option>
+          <option value="3840">3840 px</option>
+        </select></label
+      >
+      <label
+        >After verify<select id="rm-original">
+          <option value="Keep">Keep original</option>
+          <option value="Trash">Move to Trash</option>
+        </select></label
+      >
+      <button class="rm-remove" id="rm-remove">
+        <svg class="ic"><use href="#i-x" /></svg>Remove from list
+      </button>
+    </div>
+
+    <!-- Floating review panel -->
+    <div class="overlay panel-overlay hidden" id="confirm-modal">
+      <section class="panel" role="dialog" aria-labelledby="confirm-title">
+        <button class="close-btn" data-close aria-label="Close">
+          <svg class="ic"><use href="#i-x" /></svg>
+        </button>
+        <div class="panel-icon">
+          <svg class="ic"><use href="#i-alert" /></svg>
+        </div>
+        <h3 id="confirm-title">Ready to optimize?</h3>
+        <p class="panel-sub" id="confirm-copy">
+          Review where files will be written before starting.
+        </p>
+        <p
+          class="inline-alert hidden"
+          id="original-trash-warning"
+          role="alert"
+        ></p>
+        <div class="review-list" id="review-list"></div>
+        <label class="remember"
+          ><input type="checkbox" id="confirm-remember" /> Remember these
+          settings</label
+        >
+        <div class="modal-actions">
+          <button class="btn secondary" data-close>Go Back</button>
+          <button class="btn primary" id="confirm-run">
+            Start Optimization →
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tools and options -->
+    <div class="overlay hidden" id="options-modal">
+      <section class="modal">
+        <button class="close-btn" data-close aria-label="Close">
+          <svg class="ic"><use href="#i-x" /></svg>
+        </button>
+        <h3>Tools and options</h3>
+        <p class="modal-sub">These apply to every run in this session.</p>
+        <div class="opt-group">
+          <label class="opt-row"
+            ><span
+              ><b>Save location</b
+              ><small>Where optimized files are written</small></span
+            >
+            <span class="select wide"
+              ><select id="save-mode">
+                <option value="suffix">Beside original</option>
+                <option value="mirror">Mirror to optimized folder</option>
+                <option value="custom">Choose output folder…</option></select
+              ><svg class="ic chev"><use href="#i-chevron" /></svg></span
+          ></label>
+          <div class="opt-row">
+            <span
+              ><b>Responsive WebP variants</b
+              ><small>Extra sizes plus a ready-to-paste srcset</small></span
+            >
+            <span class="opt-inline"
+              ><input
+                id="variant-widths"
+                value="480, 768, 1280"
+                aria-label="Responsive variant widths" /><label class="switch"
+                ><input
+                  type="checkbox"
+                  id="variants-enabled"
+                  aria-label="Generate responsive WebP variants" /><i></i></label
+            ></span>
+          </div>
+          <div class="opt-row">
+            <span
+              ><b>Find duplicates</b
+              ><small
+                >Exact and visually similar images in the list</small
+              ></span
+            >
+            <button class="btn secondary small" id="duplicates-btn" disabled>
+              <svg class="ic"><use href="#i-copy" /></svg>Find duplicates
+            </button>
+          </div>
+          <div class="opt-row">
+            <span
+              ><b>Watch a folder</b
+              ><small
+                >Auto-optimize new images while PixelTrim is open</small
+              ></span
+            >
+            <button class="btn secondary small" id="watch-btn">
+              <svg class="ic"><use href="#i-eye" /></svg
+              ><span id="watch-label">Watch a folder</span>
+            </button>
+          </div>
+        </div>
+        <p class="about">
+          Files are processed on this device. Originals are kept unless you
+          choose otherwise.
+        </p>
+        <div class="modal-actions">
+          <button class="btn primary" data-close>Done</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="overlay hidden" id="history-modal">
+      <section class="modal wide-modal">
+        <button class="close-btn" data-close aria-label="Close">
+          <svg class="ic"><use href="#i-x" /></svg>
+        </button>
+        <h3>Run history</h3>
+        <p class="modal-sub">
+          Completed runs are saved on this device. Undo moves generated outputs
+          to the Recycle Bin and restores originals saved for that run.
+        </p>
+        <div id="history-list" class="list"></div>
+        <div class="modal-actions">
+          <button class="btn secondary" data-close>Close</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="overlay hidden" id="refs-modal">
+      <section class="modal wide-modal">
+        <button class="close-btn" data-close aria-label="Close">
+          <svg class="ic"><use href="#i-x" /></svg>
+        </button>
+        <h3>Update project references?</h3>
+        <p class="modal-sub">
+          Only quoted asset paths and CSS url() values that exactly match
+          optimized image paths will change. Review the file list before
+          applying.
+        </p>
+        <div id="refs-list" class="list"></div>
+        <p class="modal-sub" id="refs-summary">No matching references found.</p>
+        <div class="modal-actions">
+          <button class="btn secondary" data-close>Cancel</button
+          ><button class="btn primary" id="apply-refs" disabled>
+            Apply updates
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div class="overlay hidden" id="duplicates-modal">
+      <section class="modal wide-modal">
+        <button class="close-btn" data-close aria-label="Close">
+          <svg class="ic"><use href="#i-x" /></svg>
+        </button>
+        <h3>Duplicate images</h3>
+        <p class="modal-sub">
+          Exact matches are identified by file hash. Near matches use a 64-bit
+          perceptual hash, so review them before removing anything.
+        </p>
+        <div id="duplicates-list" class="list"></div>
+        <div class="modal-actions">
+          <button class="btn secondary" data-close>Close</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="overlay hidden" id="kept-modal">
+      <section class="modal wide-modal">
+        <button class="close-btn" data-close aria-label="Close">
+          <svg class="ic"><use href="#i-x" /></svg>
+        </button>
+        <h3 id="kept-title">Some images cannot be compressed further</h3>
+        <p class="modal-sub">
+          These images are already as small as they can get in their current
+          format, so they were left untouched. You can still convert any of them
+          to a different format.
+        </p>
+        <div id="kept-list" class="list"></div>
+        <div class="modal-actions">
+          <button class="btn secondary" data-close>Keep as is</button
+          ><button class="btn primary" id="kept-apply">
+            Convert with new format
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div class="overlay hidden" id="about-modal">
+      <section class="modal about-modal">
+        <button class="close-btn" data-close aria-label="Close">
+          <svg class="ic"><use href="#i-x" /></svg>
+        </button>
+        <img class="about-logo" src="assets/icon.png" alt="" />
+        <h3>PixelTrim</h3>
+        <p class="about-version" id="about-version">Version</p>
+        <p class="modal-sub">
+          Project-aware image optimization for web developers. Compress, convert
+          and resize images, then update your project references safely.
+        </p>
+        <p class="about-note">
+          Everything is processed on this device. Your images are never uploaded
+          anywhere. Originals are kept unless you choose otherwise.
+        </p>
+        <div class="modal-actions center">
+          <button class="btn primary" data-close>Close</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="overlay hidden" id="shortcuts-modal">
+      <section class="modal">
+        <button class="close-btn" data-close aria-label="Close">
+          <svg class="ic"><use href="#i-x" /></svg>
+        </button>
+        <h3>Keyboard shortcuts</h3>
+        <p class="modal-sub">Quick ways to move around PixelTrim.</p>
+        <div class="shortcut-list">
+          <div><span>Add files</span><kbd>Ctrl</kbd><kbd>O</kbd></div>
+          <div>
+            <span>Add folder</span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>O</kbd>
+          </div>
+          <div>
+            <span>Optimize selected images</span><kbd>Ctrl</kbd><kbd>Enter</kbd>
+          </div>
+          <div>
+            <span>Select / deselect all images</span><kbd>Ctrl</kbd
+            ><kbd>Shift</kbd><kbd>A</kbd>
+          </div>
+          <div>
+            <span>Clear image list</span><kbd>Ctrl</kbd><kbd>Shift</kbd
+            ><kbd>L</kbd>
+          </div>
+          <div><span>Run history</span><kbd>Ctrl</kbd><kbd>H</kbd></div>
+          <div><span>Tools and options</span><kbd>Ctrl</kbd><kbd>,</kbd></div>
+          <div><span>Close any dialog</span><kbd>Esc</kbd></div>
+          <div><span>Show this list</span><kbd>F1</kbd></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn primary" data-close>Done</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Optimizing progress dialog -->
+    <div class="busy-overlay hidden" id="busy-modal">
+      <section
+        class="busy-card"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="busy-title"
+        aria-describedby="busy-file"
+      >
+        <div class="hippo-wrap" aria-hidden="true">
+          <img
+            class="hippo"
+            src="assets/hippo_loader.gif"
+            alt=""
+            draggable="false"
+          />
+        </div>
+        <h3 id="busy-title">Optimizing images</h3>
+        <p class="busy-file" id="busy-file" aria-live="polite">
+          Getting ready…
+        </p>
+        <div
+          class="busy-bar indet"
+          id="busy-bar"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <span id="busy-fill"></span>
+        </div>
+        <div class="busy-meta">
+          <span id="busy-count">0 / 0</span><span id="busy-pct">0%</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status"></div>
+    <script src="renderer.js"></script>
+  </body>
+</html>

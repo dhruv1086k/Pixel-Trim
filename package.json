@@ -1,0 +1,51 @@
+{
+  "name": "pixeltrim",
+  "version": "0.1.0",
+  "description": "Project-aware image optimization for web developers",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "pixeltrim": "node src/cli.js"
+  },
+  "dependencies": {
+    "sharp": "^0.34.3"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "dev.pixeltrim.app",
+    "productName": "PixelTrim",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "copyright": "Copyright © 2026 PixelTrim",
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PixelTrim",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "uninstallDisplayName": "PixelTrim",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "PixelTrim-Setup-${version}.${ext}"
+    }
+  },
+  "author": "PixelTrim",
+  "license": "UNLICENSED",
+  "homepage": "https://example.com/pixeltrim"
+}
